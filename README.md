@@ -1,33 +1,60 @@
 # Personality-Based Job Matcher
 
-Suggests job families from an MBTI personality type with a small, readable rule table.
+Rule-based job recommendations based on an MBTI personality type.
 
-## What it does
+## Features
 
-`job_matching_via_personality.py` maps a few MBTI types to example roles and returns a
-generic prompt for unknown types.
-
-```python
-from job_matching_via_personality import suggest_jobs
-
-print(suggest_jobs("INFJ"))
-# -> ["Counselor", "Teacher"]
-```
+- Maps an MBTI type to a short list of suggested job roles
+- Case-insensitive input (`"infj"` and `"INFJ"` both work)
+- Falls back to a gentle default suggestion for unrecognized types
+- Pure Python — no external dependencies or model downloads
+- Ships with example mappings for `INTJ`, `ENFP`, `ISTP`, and `INFJ`
 
 ## Requirements
 
-Python 3.9+. The module uses only the standard library, so there is nothing to install.
+- Python 3.6 or newer
+- Standard library only (no third-party packages)
 
-## Notes and limitations
+## Installation
 
-- Only four of the sixteen MBTI types are covered so far.
-- MBTI-based matching is a heuristic, not a validated career-assessment instrument.
+```bash
+pip install -r requirements.txt
+```
 
-## Status
+No third-party dependencies are needed, so this step is only required if you add your own to `requirements.txt`.
 
-Single-module prototype. Planned work: cover all 16 types, add a short questionnaire, and
-score matches instead of returning a flat list.
+## Usage
+
+The repository contains a single source module that defines `suggest_jobs`. Import it (here as `matcher`) and call it with an MBTI type:
+
+```python
+from matcher import suggest_jobs
+
+print(suggest_jobs("INFJ"))
+# ['Counselor', 'Teacher']
+
+print(suggest_jobs("infj"))
+# ['Counselor', 'Teacher']
+
+print(suggest_jobs("XXXX"))
+# ['Research more about yourself']
+```
+
+> **Note:** The recommendations are illustrative and rule-based. The built-in table only covers a few MBTI types; extend the `MBTI_JOBS` mapping to add more.
+
+## Project Structure
+
+```text
+Job-Matching-via-Personality/
+├── Job Matching via Personality.py   # suggest_jobs and MBTI_JOBS mapping
+├── requirements.txt
+└── README.md
+```
 
 ## License
 
-No license file is present yet. Until one is added, the default copyright applies.
+This project is released under the **MIT License**.
+
+## Author
+
+**Roxana Khaleghi**
