@@ -1,5 +1,7 @@
 # Personality-Based Job Matcher
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-3.8%2B-blue)
+
 Rule-based job recommendations based on an MBTI personality type.
 
 ## Features
